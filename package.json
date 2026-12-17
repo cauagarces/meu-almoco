@@ -1,0 +1,12 @@
+{
+  "name": "meu-almoco",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "npm run build && node test.mjs"
+  },
+  "version": "1.0.0",
+  "description": "Aplicativo de controle individual de intervalo de almoço"
+}

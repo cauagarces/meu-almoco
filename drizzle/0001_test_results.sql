@@ -1,0 +1,1 @@
+CREATE TABLE test_results (id TEXT PRIMARY KEY, due INTEGER NOT NULL, result TEXT NOT NULL);

@@ -1,0 +1,253 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Meu Almoço</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="almoco192.png"><link rel="apple-touch-icon" href="almoco192.png">
+<style>
+*{box-sizing:border-box}body{--bg:#f5f6f8;--paper:white;--ink:#181b23;--sub:#606774;--line:#e1e4ea;--red:#cc0007;--pink:#fff0f0;margin:0;background:var(--bg);color:var(--ink);font:16px Arial,sans-serif;display:flex;min-height:100svh;flex-direction:column;text-align:center;font-variant-numeric:tabular-nums}
+body.dark{color-scheme:dark;--bg:#101216;--paper:#1d2026;--ink:#fff;--sub:#bdc3cf;--line:#383e48;--red:#ff666a;--pink:#422629}
+[hidden],.focus header,.focus footer,.focus .hide{display:none!important}
+header,nav,button,.row,.tools,label{display:flex;align-items:center;justify-content:center;gap:10px}
+header{background:#cb0005;color:white;padding:0 5%}nav{width:min(100%,1050px);height:76px}nav img{width:132px}h1{font-size:21px;letter-spacing:-.7px;border-left:1px solid #ffffff60;padding:5px 0 5px 20px;margin-right:auto;margin-left:10px}
+button,input{font:inherit;font-weight:600;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:0 16px;min-height:46px;cursor:pointer;transition:.2s}
+button:hover{filter:brightness(.94);transform:translateY(-1px)}button:active{transform:scale(.98)}nav button{border-radius:50%;background:#ffffff19;border:1px solid #ffffff40;min-height:40px;width:40px;padding:0}svg{width:21px;height:21px;flex:none}
+main{width:min(560px,92%);margin:auto;padding:32px 0}article,dialog{border-radius:26px;background:var(--paper);box-shadow:0 10px 40px #17233e0c,0 2px 6px #17233e06;border:1px solid var(--line);overflow:hidden}
+.hero{position:relative;text-align:left;padding:32px 7%;isolation:isolate;background:linear-gradient(120deg,var(--paper) 25%,var(--pink));border-bottom:1px solid var(--line)}
+.art{position:absolute;width:55%;height:auto;bottom:0;right:0;z-index:-1;color:#df242d}
+small,label,.row,footer,p{color:var(--sub);font-size:14px}.hero small{font-weight:bold;display:flex;align-items:center;gap:7px}.hero small svg{width:17px;color:var(--red)}
+#clock{font-size:clamp(36px,8vw,56px);font-weight:750;letter-spacing:-2px;margin:8px 0 6px}#date{font-size:14px;color:var(--sub);display:block}
+.pad{padding:30px 7%}.primary{background:#d2060d;color:white;border:none;width:100%;font-size:18px;min-height:56px;box-shadow:0 4px 10px #cc000018}
+.duration{display:flex;align-items:center;justify-content:center;gap:7px;margin:15px 0 0}.duration b{color:var(--ink)}.duration svg{width:17px}
+.or{display:flex;align-items:center;gap:14px;margin:23px 0;color:var(--sub);font-size:14px}.or:before,.or:after{content:'';height:1px;background:var(--line);flex:1}
+label{justify-content:start;color:var(--ink);font-weight:600;margin-bottom:10px}.row{justify-content:space-between}input{width:100%;min-width:0;height:52px;font-size:19px;background:var(--bg);text-align:center}form button{height:52px;color:var(--red);background:var(--pink);border:1px solid color-mix(in srgb,var(--red) 20%,transparent);font-size:16px;white-space:nowrap}
+footer{font-size:12px;line-height:1.65;padding:0 16px 22px}footer b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+#status{color:var(--tone);font-size:15px;font-weight:bold;display:inline-block;background:color-mix(in srgb,currentColor 9%,transparent);padding:8px 13px;border-radius:20px}#status:before{content:'●';margin-right:7px}h2{font-size:14px;letter-spacing:1.7px;margin:22px 0 0;color:var(--sub)}
+#back{font-weight:750;font-size:clamp(76px,18vw,108px);letter-spacing:-5px;line-height:1.13}
+#timer{font-size:26px;color:var(--tone);font-weight:bold;margin-left:7px}#count{display:flex;align-items:center;justify-content:center;margin:8px 0 22px;color:var(--sub)}
+.track{height:10px;border-radius:10px;background:var(--line);margin:9px 0 20px;overflow:hidden}#fill{height:100%;background:var(--tone);transition:width .3s,background .5s;border-radius:10px}
+.tools{margin-top:16px;gap:8px}.tools button{flex:1;padding:0 4px;font-size:14px;gap:5px}.tools svg{width:17px}#finish{margin-top:16px;min-height:49px;font-size:16px}.link{background:none;border:0;font-size:14px;color:var(--sub);margin:0 auto -14px}dialog{width:min(370px,92%);padding:26px;color:var(--ink)}dialog::backdrop{background:#12162280}dialog button{width:100%;margin-top:12px}dialog p{line-height:1.5}#notice{color:var(--red);font-size:14px}#notice:empty{display:none}.focus main{width:min(800px,95%)}.focus #back{font-size:min(31vw,32vh)}.focus #timer{font-size:clamp(24px,6vw,50px)}.focus #count{flex-direction:column}#active .pad{padding-top:20px}body.running .hero{padding-block:15px}body.running #clock{font-size:32px;margin:2px 0}body.running .art{width:36%}
+@media(max-width:520px){nav{height:64px;gap:6px}nav img{width:94px}h1{font-size:16px;padding-left:9px;margin-left:3px}nav button{width:34px;min-height:34px}nav svg{width:18px}.pad{padding:24px 5%}.hero{padding:26px 5%}.art{width:49%}#date{font-size:12px}.row{gap:6px}form button,input{padding:0 10px;font-size:15px}.tools{gap:5px}.tools button{font-size:13px}main{padding:20px 0}footer{font-size:12px}}
+@media(max-width:365px){nav img{width:73px}h1{font-size:14px}.tools svg{display:none}.art{width:43%}}
+#recent{width:auto;padding:0 13px;border-radius:30px;font-size:14px}
+@media(max-width:560px){#recent span{display:none}#recent{padding:0;width:34px}}
+.panel{width:min(440px,94%);max-height:88svh;overflow:auto;text-align:left;overscroll-behavior:contain}
+.panel strong{font-size:22px;color:var(--ink)}.panel h3{color:var(--red);font-size:16px;border-top:1px solid var(--line);padding-top:18px;margin-bottom:10px}
+.panel label{justify-content:space-between;margin:17px 0 7px;font-size:16px}.panel button{font-size:15px;margin-top:8px}
+.panel .close,.panel .remove{margin:0;width:auto;min-height:36px;padding:0 10px;font-size:22px}
+.panel select{width:100%;padding:12px;border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;border:1px solid var(--line)}
+.panel input{accent-color:#ce0006;height:24px;min-height:0;padding:0;margin:0}.panel input[type=checkbox]{width:24px}#custom{height:42px;width:80px}
+.panel small:not(:empty){display:block;margin:10px 0}.panel .clear,.remove{color:var(--red)}button:disabled{opacity:.55;cursor:default}
+.entry{padding:14px;border:1px solid var(--line);border-radius:16px;margin:12px 0}
+.entry .row{color:var(--ink)}.entry section{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.entry small{display:block;margin-bottom:3px}
+.entry em{font-size:14px;font-style:normal;font-weight:bold}.entry em:before{content:'● ';color:var(--dot)}
+#prepare{background:var(--pink);padding:10px;border-radius:12px;color:var(--ink)}
+#early:not(:empty){display:block;margin:6px 0}#count{margin-bottom:12px}.track{margin:4px 0 10px;height:14px;background:#414855;position:relative}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wind{display:none}}
+@media(max-height:850px){body.running main{padding:12px 0}.running h2{margin-top:12px}.running:not(.focus) #back{font-size:min(20vw,80px)}.running .tools{margin-top:10px}.running .pad{padding-bottom:18px}}
+#ask{display:flex;align-items:center;justify-content:center;margin-top:12px}#ask button{background:none;border:0;color:var(--red);font-size:14px;padding:0 8px}#ask #skip{font-size:22px;color:var(--sub);width:40px}body{font-size:1rem;overflow-wrap:anywhere}button,form button,.panel button,.link,.panel select,label,input,.row,p,#status,small,.hero small,.duration,#date,.panel label,.entry em{font-size:1rem;white-space:normal;line-height:1.35}
+button,form button,.panel button,.panel .close,.panel .remove,nav button,#ask #skip,.tools button,.panel input[type=range],summary{min-height:48px;min-width:48px;height:auto}
+nav{gap:7px;height:auto;min-height:74px;padding:8px 0;flex-wrap:wrap}h1{margin-block:0;font-size:1.25rem}nav button{width:auto;padding:0 12px;border-radius:16px}nav button:after{content:attr(title);font-size:.93rem}
+:focus-visible{outline:3px solid #1681ef;outline-offset:3px}header :focus-visible{outline-color:white}
+.primary,#finish{font-size:1.125rem;min-height:58px;padding:12px;line-height:1.3}#other,#edit,#indicators{width:100%}#other,#edit{color:var(--red);background:var(--pink);border:none}#idle p{margin:22px 0 10px}#idle .duration{display:block;margin:0 0 20px;color:var(--ink)}.duration b{white-space:nowrap}
+#date{max-width:51%;font-size:.94rem}#clock{font-size:clamp(1.9rem,9vw,3.6rem);letter-spacing:-.045em}
+#count,.focus #count{display:block;margin:8px 0}#timer,.focus #timer{font-size:1.12rem;line-height:1.4;margin:0}#caption:not(:empty){display:block}h2{font-size:1rem}#times{gap:10px;text-align:left;margin-bottom:6px}#times span:last-child{text-align:right}#times b{white-space:nowrap}.link{margin:6px auto;color:var(--ink)}#indicators{display:flex;flex-wrap:wrap;background:var(--bg);gap:6px 14px;padding:9px;border:none;font-weight:normal;margin-bottom:12px}#indicators span,summary,#how h3{display:flex;align-items:center;gap:8px}#indicators svg{width:18px}#ask{display:block;padding:20px;background:var(--paper);border-radius:20px;border:1px solid var(--line)}#ask button,#ask #skip{width:100%;font-size:1rem}#ask #allow{background:var(--pink)}#limit,footer,footer b,footer p{font-size:.9rem}footer{max-width:580px;margin:0 auto}footer p{margin:8px auto 0}#undoRow{border-top:1px solid var(--line);margin-top:16px}#registered{margin-bottom:0}#detail{white-space:pre-line}#returnNote{color:var(--ink)}
+.panel,dialog{padding:clamp(14px,5vw,25px);max-height:92svh;overflow:auto}.panel strong{font-size:1.25rem}.panel .close,.panel .remove{font-size:1.35rem;padding:4px}.panel form .close,.panel .primary.close{width:100%;margin-top:10px;font-size:1rem}.panel .primary.close{color:white;background:#cd0007}
+.panel button,form button{padding:9px 10px}#time{font-size:1.6rem;height:60px}#error,#discard{color:var(--red)}#editor .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#editor .tools button{font-size:1rem;padding:3px;color:var(--ink)}#preview{color:var(--ink);font-weight:bold}details{border-top:1px solid var(--line);margin-top:14px;padding-bottom:6px;line-height:1.5}summary{font-weight:600;cursor:pointer;padding:10px 0;list-style:none}summary:after{content:'+';margin-left:auto;color:var(--red);font-size:1.4rem}details[open]>summary:after{content:'−'}summary::-webkit-details-marker{display:none}summary svg,#how h3 svg{color:var(--red)}.panel label{min-height:40px}.panel input[type=checkbox]{flex:none}.panel label:has(input){min-height:48px;cursor:pointer}
+dialog[open]{animation:appear .18s ease-out}dialog.leaving{animation:appear .13s reverse forwards}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.reduce *{animation:none!important;transition:none!important}.reduce .wind{display:none}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none!important}}
+@media(max-width:600px){nav button:after{display:none}nav button{padding:0}h1{font-size:1rem;margin-left:0;padding-left:7px}nav img{width:24%}header{padding:0 3%}nav{gap:4px}#active .pad{padding:16px 5%}.hero{padding:22px 5%}#date{font-size:.85rem}.running .hero #date{display:none}.running .hero{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.running .hero .art{display:none}.running #clock{font-size:1.45rem!important}#status{font-size:1rem}#editor .tools{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){h1{max-width:25%}.art{width:43%}#clock{font-size:10vw}.entry section{grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:530px){.focus main{padding:0}.focus .pad{padding:5px 6%!important}.focus #back{font-size:20vh}.focus h2,.focus #count,.focus .link{margin:0}.focus #status{padding:2px}}
+#headline:focus{outline:none}#edit{margin-top:15px}#undoRow{margin-top:10px}#registered{margin:8px 0 0}#undo{margin:0 auto}#indicators{margin-bottom:0}#notice{font-size:1rem}#times span{min-width:0}#time{background:var(--bg);color:var(--ink)}#active small{line-height:1.5}
+@media(max-width:400px){#clock{font-size:10vw}.hero small{font-size:.94rem}#times{font-size:.95rem}#times b{display:block}}
+#entry label{justify-content:center;font-size:1.15rem;margin-bottom:16px}#punch{font-size:2rem;letter-spacing:.05em;height:68px;border:2px solid var(--sub);cursor:text}#punch[aria-invalid=true]{border-color:var(--red)}#hint{display:block;margin:10px 0 20px}#invalid:empty{display:none}#entry #invalid{color:var(--red);margin:0 0 16px}#idle .duration{margin:20px 0 0;color:var(--sub)}#entry .primary{color:white;background:#cd0007}
+.running .hero,.running footer{display:none}
+.running main{width:min(510px,94%);padding:12px 0}
+.running #active .pad{padding:clamp(14px,4vw,28px)}
+.summary{display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+#active #status{grid-column:2;font-size:1rem;color:var(--tone);background:none;padding:0;line-height:1.25}
+#full{width:48px;height:48px;padding:0;border:0;background:var(--bg);color:var(--ink)}
+#departure{color:var(--sub);margin:4px 0 18px;font-size:1.08rem}#departure b{color:var(--ink)}
+#returnCard{color:var(--tone);padding:24px 6px 20px;border-radius:20px;background:color-mix(in srgb,var(--wash) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--wash) 23%,var(--paper));transition:background .35s,color .35s}
+#headline{color:inherit;font-weight:800;letter-spacing:.06em;font-size:1rem;margin:0;line-height:1.35}
+body.running:not(.focus) #active #back{font-size:min(26vw,7.6rem);letter-spacing:-.065em;line-height:1.15;margin:4px 0 9px;font-weight:800}
+#returnCard #count{display:flex;flex-direction:row;color:inherit;gap:6px;align-items:center;margin:0;line-height:1.25}
+#returnCard #timer{font-size:1.18rem;color:inherit}
+#road{margin-top:16px}.track{margin-bottom:4px}
+#active #edit{margin:4px auto;background:none;font-weight:600;color:var(--sub);font-size:1rem;text-decoration:underline;text-underline-offset:4px}
+#edit svg{width:17px}
+#active #finish{margin:4px 0 0}
+#undoRow{margin:4px 0 0;border:0}#undo{font-size:.95rem;color:var(--red)}
+body.running.focus main{width:min(800px,95%)}.focus #returnCard{margin-top:12px}
+.focus #returnCard #timer{font-size:clamp(1rem,4vw,2rem)}
+@media(max-height:740px){.running #active .pad{padding:12px 16px}#returnCard{padding:14px 6px}#departure{margin:0 0 10px}#road{margin-top:8px}#active #edit{margin:0}body.running:not(.focus) #active #back{font-size:min(24vw,15svh);margin:2px 0}}
+@media(max-width:360px){#active #status{font-size:.95rem}#headline{letter-spacing:.02em}#active #edit{padding:4px}}
+@media(max-height:480px) and (orientation:landscape){.focus .summary{display:block}.focus #returnCard{margin:0;padding:6px}.focus #road{margin-top:2px}}
+nav h1{border:0;padding:0;margin-left:0;max-width:none;letter-spacing:-.03em;font-size:1.3rem;flex:1;text-align:left}nav h1{display:flex;align-items:center;gap:10px;font-family:system-ui,sans-serif;font-size:1.45rem;letter-spacing:-.055em;font-weight:750}
+.brand{width:2.15em;height:auto}
+.serving{position:absolute;width:38%;max-width:206px;height:auto;right:4%;top:50%;transform:translateY(-50%);color:var(--red);opacity:.9}
+#road{margin:22px 0 10px}#road .track{height:11px;background:var(--line);border-radius:99px;margin:0}#road #fill{background:var(--wash);border-radius:inherit;transition:width .4s linear,background .45s}
+@media(max-width:480px){nav h1{gap:6px;font-size:1.15rem}.serving{width:39%;right:3%}}
+@media(max-width:355px){nav h1{font-size:1rem}.brand{width:2em}}
+body{--bg:#f5f7fa;--ink:#172033;--red:#c90009;--sub:#515d6f;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.dark{--paper:#1d232d;--bg:#10151c;--ink:#f5f7fa;--sub:#bbc6d4;--red:#ff7e83}
+header{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .brand{color:var(--red)}nav button{background:transparent;border:0;color:var(--ink)}nav button svg{width:25px;height:25px}nav button:hover{background:var(--bg)}header :focus-visible{outline-color:#2779de}
+article,dialog{box-shadow:0 8px 28px #2539510b,0 2px 5px #25395108;border-radius:24px}
+.hero{background:var(--paper);padding-block:23px}#clock{font-size:clamp(2rem,9vw,3rem);font-weight:750}.serving{opacity:.86;width:35%;right:6%}
+.inputClock{position:relative}.inputClock svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none;width:23px;height:23px}
+#entry #punch{border:1.5px solid var(--line);border-radius:16px;color:var(--ink);background:var(--bg);padding:0 42px;letter-spacing:.03em;font-weight:700;font-size:2rem}
+#entry #punch:focus{border-color:var(--red)}#entry #punch[aria-invalid=true]{border-color:var(--red)}
+#hint,.duration,#actions p{font-size:.94rem}#entry label{font-size:1.2rem;letter-spacing:-.03em}
+.primary,#entry .primary,#finish{background:#d00810;color:#fff;border:none;font-weight:700;border-radius:15px;box-shadow:0 4px 9px #c0000014}
+.running main{width:min(510px,93%)}.running #active .pad{padding:clamp(16px,5vw,30px) clamp(16px,5vw,28px) 12px}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:4px;border-radius:14px;background:color-mix(in srgb,var(--wash) 10%,var(--paper));padding-left:13px;text-align:left}
+#active #status{font-size:1.03rem;letter-spacing:-.02em}#full{background:transparent;flex-shrink:0}
+#active #returnCard{border:0;background:transparent;padding:clamp(20px,4svh,36px) 0 0;margin:0}
+#returnCard #headline{font-size:clamp(1.1rem,5.3vw,1.55rem);letter-spacing:-.035em;color:var(--ink);font-weight:730;margin:0}
+body.running:not(.focus) #active #back{font-size:min(29.5vw,9rem);font-weight:780;line-height:1.16;letter-spacing:-.065em;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+#returnCard #count,#returnCard #timer{color:var(--ink);font-size:1.18rem;font-weight:650}#count svg{width:23px;height:23px}
+#active #road{margin:24px 6px 22px}#road .track{overflow:visible;background:var(--line);height:10px}#road #fill{position:relative}#fill:after{content:"";position:absolute;width:14px;height:14px;background:inherit;box-shadow:0 0 0 2px var(--paper);right:0;top:50%;border-radius:50%;transform:translate(50%,-50%)}
+#active #departure{border-top:1px solid var(--line);padding-top:10px;margin:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;color:var(--ink);font-size:1rem}
+#departure span,#active #edit{display:flex;gap:6px;align-items:center}#active #edit{width:auto;min-height:48px;margin:0;padding:0 4px;text-decoration:none;color:var(--sub);font-weight:650}
+#actions #finish{margin:22px 0 0}#actions p{margin:14px 0 0;color:var(--sub)}
+#invite,#done{width:min(392px,92%);padding:26px 22px}#invite strong,#done strong{display:block;font-size:1.35rem;letter-spacing:-.03em}#invite p{font-size:1rem;line-height:1.5}
+.bellBadge{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;background:var(--pink);color:var(--red);border-radius:50%}.bellBadge svg{width:29px;height:29px}
+#done .bellBadge,.deadline{color:var(--tone,#087f5b);background:color-mix(in srgb,var(--wash,#087f5b) 10%,var(--paper))}
+.deadline{border-radius:12px;padding:12px}#invite #skip{border:none;background:none;color:var(--sub);margin:4px 0}#invite small{font-size:.87rem;display:block}
+#feedback{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:14px 20px;box-shadow:0 5px 20px #0002;border-radius:16px;width:min(92%,430px);pointer-events:none;z-index:5}
+#settings .switch{margin:5px 0;gap:10px}#settings .switch input{appearance:none;position:relative;width:46px;height:26px;border:none;background:#737d8c;border-radius:20px}
+.switch input:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:white;transition:transform .18s}
+#settings .switch input:checked{background:#087f5b}.switch input:checked:before{transform:translateX(20px)}
+#settings .switch input:disabled{opacity:.55}#settings #test{margin-top:18px}
+#editor #discard{margin-top:22px;background:transparent;border:none;border-top:1px solid var(--line);border-radius:0;padding-top:18px}#editor .tools{grid-template-columns:repeat(4,1fr)}
+#preview{font-weight:650;color:var(--ink)}#editor .tools button{background:var(--bg);font-size:.95rem}
+#active,#idle{animation:slideIn .24s ease-out}#back{animation:slideIn .36s ease-out}
+@keyframes slideIn{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+body.due article{background:color-mix(in srgb,#dc2626 6%,var(--paper));border-color:color-mix(in srgb,#dc2626 30%,var(--line))}
+.due #returnCard #headline{color:var(--tone)}.due #back{animation:softPulse 2s ease-in-out 4}.due #count svg{animation:bellShake .6s ease-in-out 6}
+@keyframes softPulse{50%{transform:scale(1.03)}}@keyframes bellShake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@media(max-height:700px){#active #returnCard{padding-top:14px}#active #road{margin-block:15px}.running #active .pad{padding:14px 16px 6px}#actions #finish{margin-top:14px}body.running:not(.focus) #active #back{font-size:min(29vw,17svh)}#active #departure{padding-top:4px}}
+@media(max-width:360px){#active #departure{font-size:.94rem}#active #edit{font-size:.94rem}.summary{padding-left:9px}#active #status{font-size:.94rem}#editor .tools{grid-template-columns:repeat(2,1fr)}}
+@media(orientation:landscape) and (max-height:480px){.focus #active #returnCard{padding:0}.focus #active #road{margin:8px}.focus .summary{justify-content:center;padding:4px}}
+.running #quickInstall{display:none}
+#quickInstall{color:var(--red);background:var(--pink);gap:6px;border-radius:14px}
+#quickInstall svg{width:20px;height:20px}
+@media(max-width:740px){nav button:after{display:none}nav button{padding:0}#quickInstall{flex-direction:column;gap:1px;padding:3px 6px}#quickInstall:after{display:block;font-size:.75rem;line-height:1.15}nav{gap:2px}nav h1{min-width:0;line-height:1.08}nav h1 span{overflow-wrap:anywhere}}
+@media(max-width:355px){nav h1 .brand{width:27px}nav h1{gap:3px}#quickInstall{padding-inline:3px}}
+#qrDialog{text-align:center;width:min(390px,94%)}#qrDialog img{display:block;width:min(100%,310px);margin:auto;border-radius:12px;image-rendering:pixelated}
+#qrDialog p{font-size:1rem;margin:14px auto}
+#qrDialog a{display:block;color:var(--ink);font-size:.93rem;overflow-wrap:anywhere;padding:12px 0}
+#pushTest,#showQR{width:100%}
+#alarmTip{display:flex;align-items:center;gap:12px;background:#edf5ff;color:#173e72;border-radius:14px;padding:12px 14px;margin:0 0 14px;text-align:left;font-size:1rem;line-height:1.4}
+#alarmTip svg{width:26px;height:26px;flex:none}
+#alarmTip strong{font-weight:730}
+#alarmTip time{white-space:nowrap}
+#alarmTip small{display:block;font-size:.92rem;margin-top:2px}
+.dark #alarmTip{background:#233750;color:#dbeaff}
+#past{border-top:1px solid var(--line);padding:14px 5% 6px;color:var(--sub);line-height:1.45}
+#review{margin:0 auto;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#settings #pushTest,#settings #test{width:100%;height:auto;min-height:48px;padding:12px 8px;line-height:1.3;white-space:normal}
+</style>
+<header><nav><h1><svg class="brand" viewBox="0 0 64 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="26" r="18.5"/><path d="M23 19l9 7 10-7M3 7v11q0 5 4 5t4-5V7M7 7v38M58 45V7q-6 5-6 21h6"/></svg><span>Meu Almoço</span></h1><button id="quickInstall" hidden title="Instalar" aria-label="Instalar Meu Almoço"><i data-i="download"></i></button><button id="guide" title="Como usar?" aria-label="Como usar?"><i data-i="help"></i></button><button id="gear" aria-label="Configurações" title="Configurações"><i data-i="gear"></i></button></nav></header>
+<main><p id="notice" role="alert"></p><article>
+<div class="hero hide"><small><i data-i="clock"></i>Horário atual</small><div id="clock"></div><span id="date"></span>
+<svg class="serving" viewBox="0 0 204 146" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke="none" fill="currentColor">
+<ellipse cx="101" cy="75" rx="88" ry="59" opacity=".055" transform="rotate(-12 101 75)"/>
+<circle cx="28" cy="24" r="3" opacity=".35"/><circle cx="180" cy="121" r="3" opacity=".45"/>
+<circle cx="109" cy="16" r="2" opacity=".6"/>
+</g>
+<g opacity=".42" stroke-width="2.6"><path d="M50 11v10m-5-5h10m130 52v12m-6-6h12M18 119v9m-4.5-4.5h9"/></g>
+<g transform="rotate(-9 77 77)">
+<circle cx="77" cy="81" r="46" stroke="none" fill="currentColor" opacity=".12"/>
+<circle cx="77" cy="77" r="46" fill="var(--paper)"/>
+<circle cx="77" cy="77" r="35" stroke-width="2.2" opacity=".55"/>
+<path d="M50 76a27 27 0 0 1 17-24m36 32a27 27 0 0 1-14 17" opacity=".26" stroke-width="3"/>
+<path d="M9 37v20q0 8 7 8t7-8V37M16 37v20M16 65v48" stroke-width="3.8"/>
+<path d="M136 116V38q-8 4-8 38h8" stroke-width="4"/>
+</g>
+<g transform="translate(152 96)">
+<circle cy="4" r="35" fill="currentColor" opacity=".13" stroke="none"/>
+<circle r="35" fill="var(--paper)" stroke-width="4"/>
+<circle r="29.5" fill="currentColor" opacity=".075" stroke="none"/>
+<path d="M0-27v4M27 0h-4M0 27v-4M-27 0h4" stroke-width="3.5"/>
+<path d="M0-15V0l13 7" stroke-width="4.6"/><circle r="3.6" fill="currentColor" stroke="none"/>
+</g>
+<path d="M151 48l1-10m12 13 6-9m4 18 10-5" opacity=".55"/>
+</svg></div>
+<div id="idle" class="pad"><form id="entry" novalidate>
+<label for="punch">Que horas você saiu para almoçar?</label>
+<div class="inputClock"><i data-i="clock"></i><input id="punch" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="00:00" maxlength="5" required aria-describedby="hint invalid"></div>
+<small id="hint">Digite o horário marcado no ponto. Ex.: 12:00</small>
+<p role="alert" id="invalid"></p>
+<button class="primary"><i data-i="clock"></i>Calcular minha volta</button></form>
+<p class="duration">Intervalo de <b>1h36min</b></p></div>
+<div id="past" hidden><span>O almoço anterior ficou sem finalização.</span><button id="review" class="link" aria-controls="oldInfo" aria-expanded="false">Ver registro anterior</button><p id="oldInfo" hidden></p></div>
+<div id="active" hidden><div class="pad"><div class="summary"><div id="status" role="status"></div><button class="hide" id="full" title="Ampliar relógio" aria-label="Ampliar relógio"><i data-i="full"></i></button></div>
+<section id="returnCard"><h2 id="headline" tabindex="-1" aria-describedby="back">Bata o ponto de volta às</h2>
+<div id="back"></div><div id="count"><i data-i="watch"></i><span id="timer"></span></div></section>
+<p role="status" id="prepare" hidden></p>
+<button hidden id="stopAlarm" class="primary" style="margin-top:12px">Parar alarme</button><div id="road" role="progressbar" aria-label="Intervalo concluído" aria-valuemin="0" aria-valuemax="100"><div class="track"><div id="fill"></div></div></div>
+<aside id="alarmTip" class="hide" hidden aria-label="Dica para lembrar do ponto">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M2 6l4-4m12 0 4 4M7 20l-2 2m12-2 2 2"/></svg>
+<div><strong>Coloque um alarme para <time id="alarmTime"></time>.</strong><small>Use o despertador do celular para lembrar de bater o ponto.</small></div>
+</aside>
+<button class="link" id="exit" hidden>Voltar à tela normal</button>
+<div id="departure" class="hide"><span><i data-i="clock"></i>Saída às <b id="start"></b></span><button id="edit" aria-label="Corrigir horário de saída"><i data-i="edit"></i>Corrigir</button></div>
+</div></div></article>
+<section id="actions" class="hide" hidden><button id="finish" class="primary"><i data-i="checkmark"></i>Já voltei do almoço</button>
+<p>Lembre-se de bater o ponto na empresa.</p></section>
+</main>
+<footer>Seu histórico fica salvo somente neste aparelho.<br>Este aplicativo não substitui o registro oficial de ponto.</footer>
+<dialog id="qrDialog" class="panel" aria-labelledby="qrTitle"><div class="row"><strong id="qrTitle">Compartilhar Meu Almoço</strong><button class="close" aria-label="Fechar QR Code">×</button></div><p>Aponte a câmera do outro celular para o código.</p><img src="./qr.png" alt="QR Code para abrir o Meu Almoço"><a href="./qr.png" download="Meu-Almoco-QR.png">Salvar QR Code</a></dialog>
+<dialog id="installInfo" class="panel" aria-labelledby="installTitle"><strong id="installTitle">Instalar Meu Almoço</strong><p id="installSteps"></p><button class="primary close">Entendi</button></dialog>
+<dialog id="invite" aria-labelledby="inviteTitle" aria-describedby="inviteBody pushNote">
+<div class="bellBadge"><i data-i="bell"></i></div>
+<strong id="inviteTitle">Quer ativar os lembretes?</strong>
+<p id="inviteBody">Receba notificações <b id="closedHint">mesmo com o app fechado</b> quando faltarem 10 e 5 minutos e na hora de bater o ponto.</p>
+<div class="deadline">Sua volta é às <b id="inviteTime"></b></div>
+<button class="primary" id="allow">Ativar lembretes</button><button id="skip">Agora não</button>
+<small><span id="pushNote">O servidor recebe os horários e o endereço de notificação.</span></small></dialog>
+<div id="feedback" role="status" hidden></div>
+<dialog id="done" aria-label="Almoço finalizado"><div class="bellBadge"><i data-i="checkmark"></i></div><strong>Almoço finalizado. Bom trabalho!</strong><button class="primary close">Concluir</button></dialog>
+<dialog id="editor" aria-labelledby="editTitle" class="panel"><form id="manual" novalidate>
+<strong id="editTitle"></strong><p id="original"></p><div class="tools"><button type="button" data-d="-5">−5 min</button><button type="button" data-d="-1">−1 min</button><button type="button" data-d="1">+1 min</button><button type="button" data-d="5">+5 min</button></div>
+
+<label for="time" id="timeLabel"></label><input id="time" autocomplete="off" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" aria-describedby="error"><p role="alert" id="error"></p><p id="preview" aria-live="polite"></p>
+<button id="submitTime" class="primary"></button><button type="button" class="close">Cancelar</button><button id="discard" type="button">Excluir registro de almoço</button></form></dialog>
+<dialog id="how" class="panel" aria-label="Como usar o Meu Almoço?"><div class="row"><strong>Como usar o Meu Almoço?</strong><button class="close" aria-label="Fechar ajuda">×</button></div>
+<h3><i data-i="go"></i>1. Informe sua saída</h3><p>Digite a hora em que bateu o ponto para sair e toque em “Calcular minha volta”.</p>
+<h3><i data-i="clock"></i>2. Aproveite seu almoço</h3><p>Veja a hora de voltar em números grandes. Toque em “Ativar lembretes” e permita as notificações. Se preferir, faça isso depois na engrenagem, em “Avisos e alarmes”.</p>
+<h3><i data-i="watch"></i>3. Bata seu ponto</h3><p>Lembre-se de bater o ponto! Este aplicativo apenas calcula seu horário de volta. Registre o ponto no equipamento da empresa. Depois, toque em “Já voltei do almoço”.</p>
+<button class="primary close">Entendi, vamos começar!</button><h3>Dúvidas frequentes</h3>
+<details><summary>Informei o horário errado. Como corrigir?</summary>Toque em “Corrigir”, ajuste a hora e salve.</details>
+<details><summary>Posso fechar o aplicativo?</summary>A contagem continua. Mantenha a página aberta para ouvir o alarme.</details>
+<details><summary>Por que não recebi uma notificação?</summary>Confira “Avisos e alarmes” nas configurações. A tela bloqueada, o modo silencioso e a economia de bateria podem impedir alertas.</details>
+<details><summary>Como adicionar à tela inicial?</summary>Toque em “Instalar” no alto da tela inicial. No iPhone, use Compartilhar no Safari.</details>
+<details><summary>Outras pessoas conseguem ver meus horários?</summary>O histórico fica neste navegador. Com avisos em segundo plano, o servidor recebe um endereço de envio do navegador e os horários dos avisos. Cada agendamento é removido ao disparar, ao cancelar ou na próxima verificação após vencer.</details>
+<details><summary>Preciso bater o ponto normalmente?</summary>Sim. O aplicativo não registra o ponto da empresa.</details></dialog>
+<dialog aria-labelledby="question" id="modal"><form id="action"><strong id="question"></strong><p id="detail"></p><p id="returnNote" hidden>Lembre-se de bater o ponto! Este aplicativo apenas calcula seu horário de volta. Registre o ponto no equipamento da empresa.</p><button class="primary" id="accept"></button><button type="button" id="cancel">Cancelar</button></form></dialog>
+<dialog id="settings" aria-label="Configurações" class="panel">
+<div class="row"><strong>Configurações</strong><button class="close" aria-label="Fechar configurações">×</button></div>
+<details id="sounds"><summary><i data-i="bell"></i>Avisos e alarmes</summary><label class="switch">Receber notificações<input type="checkbox" role="switch" id="bell"></label>
+<small role="status" id="permission"></small>
+<div id="remoteBox" hidden><label class="switch">Avisar com o app fechado<input type="checkbox" role="switch" id="remote"></label>
+<small>Usa internet e envia os horários ao servidor.</small></div>
+<small role="status" id="remoteStatus"></small>
+<button id="pushTest"><i data-i="bell"></i>Testar notificação com app fechado</button>
+<small id="pushTestInfo" role="status">O aviso de teste será enviado em 30 segundos.</small>
+<label class="switch">Som do alarme<input type="checkbox" role="switch" id="sound"></label>
+<label class="switch">Vibração<input type="checkbox" role="switch" id="buzz"></label><small id="support"></small>
+<label for="volume">Volume <output id="level"></output></label><input id="volume" type="range" min="0" max="100">
+<label for="lead">Avisar mais cedo</label><select id="lead"><option value="0">Desativado</option><option value="1">1 minuto antes</option><option value="2">2 minutos antes</option><option value="3">3 minutos antes</option><option value="5">5 minutos antes</option><option value="10">10 minutos antes</option><option value="-1">Personalizado</option></select>
+<label id="customRow">Minutos (1 a 30)<input type="number" id="custom" min="1" max="30" required></label>
+<small id="early"></small>
+<button id="test"><i data-i="bell"></i>Testar som e vibração</button><small role="status" id="audioMsg"></small>
+<p>Para ouvir o alarme prolongado, mantenha o app aberto.</p>
+</details><details><summary><i data-i="sun"></i>Aparência</summary><label for="mode">Tema</label><select id="mode"><option value="auto">Usar tema do celular</option><option value="light">Claro</option><option value="dark">Escuro</option></select>
+
+<label for="size">Tamanho dos textos</label><select id="size"><option value="100">Normal</option><option value="115">Grande</option><option value="130">Extragrande</option></select><label>Reduzir animações<input id="reduce" type="checkbox"></label></details>
+<details><summary><i data-i="calendar"></i>Meus últimos almoços</summary><button id="records">Ver últimos sete dias</button><button class="clear">Limpar histórico</button></details>
+<details><summary><i data-i="download"></i>Aplicativo</summary>
+<button id="install"><i data-i="download"></i>Adicionar à tela inicial</button>
+<p id="help" hidden><b>Android</b> · No Chrome, abra o menu ⋮ e escolha “Adicionar à tela inicial” ou “Instalar aplicativo”.<br><br><b>iPhone e iPad</b> · No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.<br><br><b>Computador</b> · Procure o ícone de instalação na barra de endereço do Chrome ou Edge.</p>
+<button id="showQR"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3h4M21 13v2M14 18v3h3M20 20h2"/></svg>Mostrar QR Code</button><button id="share">Compartilhar pelo WhatsApp</button><button id="copy">Copiar link do aplicativo</button><p id="copied" role="status"></p><button id="tutorial">Como usar?</button><button id="restore">Restaurar configurações padrão</button></details></dialog><dialog id="historyPanel" aria-label="Meus últimos almoços" class="panel"><div class="row"><strong>Meus últimos almoços</strong><button class="close" aria-label="Fechar histórico">×</button></div><h3>Últimos sete dias</h3><div id="entries"></div><button class="clear">Limpar histórico</button><p>Os horários de finalização correspondem às ações realizadas no aplicativo e não comprovam o registro oficial de ponto.</p></dialog>
+<script src="reminders.js"></script><script src="app.js"></script></html>
